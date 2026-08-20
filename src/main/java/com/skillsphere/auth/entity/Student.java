@@ -1,16 +1,52 @@
 package com.skillsphere.auth.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
 
 @Entity
-@Table(name="students", uniqueConstraints=@UniqueConstraint(name="uk_student_user", columnNames="user_id"))
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor
+@Table(
+    name = "students",
+    uniqueConstraints = {
+        @UniqueConstraint(
+            name = "uk_student_user",
+            columnNames = "user_id"
+        )
+    }
+)
 public class Student {
-    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(fetch=FetchType.LAZY, optional=false)
-    @JoinColumn(name="user_id", nullable=false, unique=true)
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(
+        name = "user_id",
+        nullable = false,
+        unique = true
+    )
     private User user;
+
+    public Student() {
+    }
+
+    public Student(Long id, User user) {
+        this.id = id;
+        this.user = user;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
 }
