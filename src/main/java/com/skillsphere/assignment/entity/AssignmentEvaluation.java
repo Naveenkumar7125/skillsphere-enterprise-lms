@@ -21,13 +21,24 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name="assignment_evaluations")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor
+@Table(name = "assignment_evaluations")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class AssignmentEvaluation {
-    @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
-    @OneToOne(fetch=FetchType.LAZY, optional=false) @JoinColumn(name="submission_id", nullable=false, unique=true) private AssignmentSubmission submission;
-    @ManyToOne(fetch=FetchType.LAZY, optional=false) @JoinColumn(name="evaluator_id", nullable=false) private User evaluator;
-    @Column(precision=8,scale=2) private BigDecimal marks;
-    @Column(columnDefinition="TEXT") private String feedback;
-    private LocalDateTime evaluatedAt;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+	@OneToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "submission_id", nullable = false, unique = true)
+	private AssignmentSubmission submission;
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "evaluator_id", nullable = false)
+	private User evaluator;
+	@Column(precision = 8, scale = 2)
+	private BigDecimal marks;
+	@Column(columnDefinition = "TEXT")
+	private String feedback;
+	private LocalDateTime evaluatedAt;
 }

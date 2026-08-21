@@ -25,18 +25,43 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name="payments")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor
+@Table(name = "payments")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Payment {
-    @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
-    @ManyToOne(fetch=FetchType.LAZY, optional=false) @JoinColumn(name="student_id", nullable=false) private Student student;
-    @ManyToOne(fetch=FetchType.LAZY, optional=false) @JoinColumn(name="course_id", nullable=false) private Course course;
-    @ManyToOne(fetch=FetchType.LAZY) @JoinColumn(name="fee_plan_id") private FeePlan feePlan;
-    @Column(nullable=false,precision=12,scale=2) private BigDecimal amount;
-    private LocalDate paymentDate;
-    @Column(length=30) private String paymentMethod;
-    @Column(length=150) private String transactionReference;
-    @Enumerated(EnumType.STRING) private PaymentStatus status;
-    private LocalDate dueDate;
-    private LocalDateTime createdAt;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+	
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "student_id", nullable = false)
+	private Student student;
+	
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "course_id", nullable = false)
+	private Course course;
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "fee_plan_id")
+	private FeePlan feePlan;
+	
+	@Column(nullable = false, precision = 12, scale = 2)
+	private BigDecimal amount;
+	
+	private LocalDate paymentDate;
+	
+	@Column(length = 30)
+	private String paymentMethod;
+	
+	@Column(length = 150)
+	private String transactionReference;
+	
+	@Enumerated(EnumType.STRING)
+	private PaymentStatus status;
+	
+	private LocalDate dueDate;
+	
+	private LocalDateTime createdAt;
 }
