@@ -26,21 +26,46 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name="assignments")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor
+@Table(name = "assignments")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Assignment {
-    @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
-    @Column(nullable=false,length=200) private String title;
-    @Column(columnDefinition="TEXT") private String description;
-    @ManyToOne(fetch=FetchType.LAZY, optional=false) @JoinColumn(name="course_id", nullable=false) private Course course;
-    @ManyToOne(fetch=FetchType.LAZY, optional=false) @JoinColumn(name="batch_id", nullable=false) private Batch batch;
-    @ManyToOne(fetch=FetchType.LAZY, optional=false) @JoinColumn(name="trainer_id", nullable=false) private Trainer trainer;
-    @Column(length=30) private String difficulty;
-    private LocalDateTime deadline;
-    @Column(name="maximum_marks") private Integer maximumMarks;
-    @Enumerated(EnumType.STRING) private AssignmentStatus status;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    @PrePersist protected void onCreate(){createdAt=LocalDateTime.now();updatedAt=LocalDateTime.now();}
-    @PreUpdate protected void onUpdate(){updatedAt=LocalDateTime.now();}
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+	@Column(nullable = false, length = 200)
+	private String title;
+	@Column(columnDefinition = "TEXT")
+	private String description;
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "course_id", nullable = false)
+	private Course course;
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "batch_id", nullable = false)
+	private Batch batch;
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "trainer_id", nullable = false)
+	private Trainer trainer;
+	@Column(length = 30)
+	private String difficulty;
+	private LocalDateTime deadline;
+	@Column(name = "maximum_marks")
+	private Integer maximumMarks;
+	@Enumerated(EnumType.STRING)
+	private AssignmentStatus status;
+	private LocalDateTime createdAt;
+	private LocalDateTime updatedAt;	
+
+	@PrePersist
+	protected void onCreate() {
+		createdAt = LocalDateTime.now();
+		updatedAt = LocalDateTime.now();
+	}
+
+	@PreUpdate
+	protected void onUpdate() {
+		updatedAt = LocalDateTime.now();
+	}
 }

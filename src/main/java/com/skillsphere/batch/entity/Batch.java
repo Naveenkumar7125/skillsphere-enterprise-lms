@@ -27,21 +27,37 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name="batches", uniqueConstraints=@UniqueConstraint(name="uk_batch_code", columnNames="batch_code"))
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor
+@Table(name = "batches", uniqueConstraints = @UniqueConstraint(name = "uk_batch_code", columnNames = "batch_code"))
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Batch {
-    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private Long id;
-    @Column(name="batch_code", nullable=false, unique=true, length=50) private String batchCode;
-    @ManyToOne(fetch=FetchType.LAZY, optional=false)
-    @JoinColumn(name="course_id", nullable=false)
-    private Course course;
-    private LocalDate startDate;
-    private LocalDate endDate;
-    @Enumerated(EnumType.STRING) private BatchMode mode;
-    @Enumerated(EnumType.STRING) private BatchStatus status;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    @PrePersist protected void onCreate(){createdAt=LocalDateTime.now();updatedAt=LocalDateTime.now();}
-    @PreUpdate protected void onUpdate(){updatedAt=LocalDateTime.now();}
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+	@Column(name = "batch_code", nullable = false, unique = true, length = 50)
+	private String batchCode;
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "course_id", nullable = false)
+	private Course course;
+	private LocalDate startDate;
+	private LocalDate endDate;
+	@Enumerated(EnumType.STRING)
+	private BatchMode mode;
+	@Enumerated(EnumType.STRING)
+	private BatchStatus status;
+	private LocalDateTime createdAt;
+	private LocalDateTime updatedAt;
+
+	@PrePersist
+	protected void onCreate() {
+		createdAt = LocalDateTime.now();
+		updatedAt = LocalDateTime.now();
+	}
+
+	@PreUpdate
+	protected void onUpdate() {
+		updatedAt = LocalDateTime.now();
+	}
 }

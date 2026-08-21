@@ -26,12 +26,28 @@ import lombok.Setter;
 @Table(name="notifications")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class Notification {
-    @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
-    @ManyToOne(fetch=FetchType.LAZY, optional=false) @JoinColumn(name="user_id", nullable=false) private User user;
-    @Enumerated(EnumType.STRING) @Column(nullable=false,length=40) private NotificationType type;
-    @Column(nullable=false,length=200) private String title;
-    @Column(nullable=false,columnDefinition="TEXT") private String message;
-    @Column(name="is_read",nullable=false) private Boolean isRead = false;
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY) 
+    private Long id;
+    
+    @ManyToOne(fetch=FetchType.LAZY, optional=false) 
+    @JoinColumn(name="user_id", nullable=false) 
+    private User user;
+    
+    @Enumerated(EnumType.STRING) 
+    @Column(nullable=false,length=40) 
+    private NotificationType type;
+    
+    @Column(nullable=false,length=200) 
+    private String title;
+    
+    @Column(nullable=false,columnDefinition="TEXT") 
+    private String message;
+    
+    @Column(name="is_read",nullable=false) 
+    private Boolean isRead = false;
+    
     private LocalDateTime createdAt;
-    @PrePersist protected void onCreate(){createdAt=LocalDateTime.now();}
+    
+    @PrePersist 
+    protected void onCreate(){createdAt=LocalDateTime.now();}
 }
