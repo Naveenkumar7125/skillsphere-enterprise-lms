@@ -17,6 +17,15 @@ import com.skillsphere.auth.service.UserService;
 import com.skillsphere.exception.DuplicateResourceException;
 import com.skillsphere.exception.InvalidOperationException;
 import com.skillsphere.exception.ResourceNotFoundException;
+import com.skillsphere.exception.UnauthorizedOperationException;
+import com.skillsphere.auth.dto.CreateUserRequest;
+import com.skillsphere.auth.entity.Role;
+import com.skillsphere.auth.entity.Student;
+import com.skillsphere.auth.entity.Trainer;
+import com.skillsphere.auth.enums.RoleName;
+import com.skillsphere.auth.repository.RoleRepository;
+import com.skillsphere.auth.repository.StudentRepository;
+import com.skillsphere.auth.repository.TrainerRepository;
 
 @Service
 @Transactional
@@ -25,14 +34,23 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserRoleRepository userRoleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final RoleRepository roleRepository;
+    private final StudentRepository studentRepository;
+    private final TrainerRepository trainerRepository;
 
     public UserServiceImpl(
             UserRepository userRepository,
             UserRoleRepository userRoleRepository,
+            RoleRepository roleRepository,
+            StudentRepository studentRepository,
+            TrainerRepository trainerRepository,
             PasswordEncoder passwordEncoder) {
 
         this.userRepository = userRepository;
         this.userRoleRepository = userRoleRepository;
+        this.roleRepository = roleRepository;
+        this.studentRepository = studentRepository;
+        this.trainerRepository = trainerRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -228,5 +246,98 @@ public class UserServiceImpl implements UserService {
                                 "User not found with id: " + userId
                         )
                 );
+    }
+    
+    @Override
+    public UserResponse createUser(CreateUserRequest request) {
+
+        String email = request.getEmail()
+                .trim()
+                .toLowerCase();
+
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new DuplicateResourceException(
+                    "A user with this email already exists"
+            );
+        }
+
+        RoleName requestedRole = request.getRole();
+
+        if (requestedRole == RoleName.ADMIN) {
+            throw new UnauthorizedOperationException(
+                    "Creating ADMIN users is not allowed through this endpoint"
+            );
+        }
+
+        Role role = roleRepository.findByName(requestedRole)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Role not found: " + requestedRole
+                        )
+                );
+
+        User user = new User();
+
+        user.setFirstName(
+                request.getFirstName().trim()
+        );
+
+        user.setLastName(
+                request.getLastName().trim()
+        );
+
+        user.setEmail(email);
+
+        user.setPassword(
+                passwordEncoder.encode(
+                        request.getPassword()
+                )
+        );
+
+        user.setPhone(
+                request.getPhone() == null
+                        ? null
+                        : request.getPhone().trim()
+        );
+
+        user.setEnabled(true);
+
+        User savedUser = userRepository.save(user);
+
+        UserRole userRole = new UserRole();
+
+        userRole.setUser(savedUser);
+        userRole.setRole(role);
+
+        userRoleRepository.save(userRole);
+
+        /*
+         * Create role-specific profile where such a profile
+         * exists in the current Auth model.
+         */
+        if (requestedRole == RoleName.STUDENT) {
+
+            Student student = new Student();
+            student.setUser(savedUser);
+
+            studentRepository.save(student);
+
+        } else if (requestedRole == RoleName.TRAINER) {
+
+            Trainer trainer = new Trainer();
+            trainer.setUser(savedUser);
+
+            trainerRepository.save(trainer);
+        }
+
+        List<UserRole> userRoles =
+                userRoleRepository.findAllByUserId(
+                        savedUser.getId()
+                );
+
+        return UserResponseMapper.toResponse(
+                savedUser,
+                userRoles
+        );
     }
 }

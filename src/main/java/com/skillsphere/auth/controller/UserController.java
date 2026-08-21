@@ -1,6 +1,7 @@
 package com.skillsphere.auth.controller;
 
 import com.skillsphere.auth.dto.ChangePasswordRequest;
+import com.skillsphere.auth.dto.CreateUserRequest;
 import com.skillsphere.auth.dto.UpdateUserRequest;
 import com.skillsphere.auth.dto.UserResponse;
 import com.skillsphere.auth.service.UserService;
@@ -8,6 +9,7 @@ import com.skillsphere.common.dto.ApiResponse;
 
 import jakarta.validation.Valid;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -133,5 +135,22 @@ public class UserController {
                         null
                 )
         );
+    }
+    
+    @PostMapping
+    public ResponseEntity<ApiResponse<UserResponse>> createUser(
+            @Valid @RequestBody CreateUserRequest request) {
+
+        UserResponse response =
+                userService.createUser(request);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(
+                        ApiResponse.success(
+                                "User created successfully",
+                                response
+                        )
+                );
     }
 }

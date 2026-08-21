@@ -1,6 +1,7 @@
 package com.skillsphere.auth.service;
 
 import com.skillsphere.auth.dto.ChangePasswordRequest;
+import com.skillsphere.auth.dto.CreateUserRequest;
 import com.skillsphere.auth.dto.UpdateUserRequest;
 import com.skillsphere.auth.dto.UserResponse;
 
@@ -18,6 +19,10 @@ public interface UserService {
     void changePassword(
             String email,
             ChangePasswordRequest request
+    );
+
+    UserResponse createUser(
+            CreateUserRequest request
     );
 
     List<UserResponse> getAllUsers();
